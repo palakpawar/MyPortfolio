@@ -1412,3 +1412,32 @@ nav ul li .hire-btn:hover {
     cursor: pointer;
     pointer-events: auto;
 }
+
+/* CONTACT INFO - MOBILE ALIGNMENT */
+@media (max-width: 600px) {
+
+    .contact-item {
+        width: 100%;
+        max-width: 390px;
+        margin: 0 auto 22px;
+        display: flex;
+        align-items: center;
+        justify-content: flex-start;
+        gap: 16px;
+        text-align: left;
+    }
+
+    .contact-item > div:last-child {
+        flex: 1;
+        min-width: 0;
+    }
+
+    .contact-item h4,
+    .contact-item p {
+        text-align: left;
+    }
+
+    .contact-item p {
+        overflow-wrap: anywhere;
+    }
+}
