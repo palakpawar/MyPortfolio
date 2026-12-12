@@ -1,39 +1,19 @@
+// ================= CONTACT SCROLL =================
 function scrollToContact() {
-    document
-        .getElementById("contact")
-        .scrollIntoView({
-            behavior: "smooth"
-        });
+    document.getElementById("contact").scrollIntoView({
+        behavior: "smooth"
+    });
 }
 
-document.getElementById("contactForm")
-.addEventListener("submit", async function(e){
+// ================= DEMO CONTACT FORM =================
+const contactForm = document.getElementById("contactForm");
 
-e.preventDefault();
+if (contactForm) {
+    contactForm.addEventListener("submit", function (e) {
+        e.preventDefault();
 
-const name =
-document.getElementById("name").value;
+        alert("Thank you! Your message has been received.");
 
-const email =
-document.getElementById("email").value;
-
-const message =
-document.getElementById("message").value;
-
-const response = await fetch("/contact",{
-method:"POST",
-headers:{
-"Content-Type":"application/json"
-},
-body:JSON.stringify({
-name,
-email,
-message
-})
-});
-
-const data = await response.json();
-
-alert(data.massage);
-
-});
+        contactForm.reset();
+    });
+}
